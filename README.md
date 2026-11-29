@@ -1,4 +1,4 @@
-# Endpoint Selection in Multi-Target Graph Injection
+# Model-Guided Edge Rewiring in MonTi and Its Effect on Fraud Detection
 
 CISC8006 course project by Junyi Tang and Yifan Fan, based on [MonTi](https://github.com/bdi-lab/MonTi).
 
