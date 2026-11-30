@@ -26,11 +26,11 @@ These are planned responsibilities, not awarded marks or verified actual work.
 | 4 | Final reproduction and differences | 20 | Junyi Tang | Explain six-run results, uncertainty, paper/setup differences and retained inconclusive conclusion. Yifan reviews interpretation. |
 | 5 | Improvement experiments and ablations | 20 | Yifan Fan | Explain two-channel retrieval, both matched random controls, two-dataset results, ablations and negative cases. Junyi checks sources and counts. |
 | 6 | Repository, report and agent record | 15 | Both | Junyi leads reproduction/setup sections and source traceability; Yifan leads method/results sections and AI-use review. Both verify the final report and package. |
-| 7 | Presentation and demonstration | 5 | Both | Junyi presents slides 1-6; Yifan presents 7-12. Rehearse and demonstrate the recorded workflow. |
+| 7 | Presentation and demonstration | 5 | Both | Junyi presents slides 1-7; Yifan presents 8-13. Rehearse and demonstrate the recorded workflow. |
 | 8 | Individual technical defense | 10 | Each member | Personally explain the full pipeline, own reviewed code and limitations; prepare questions for the other member. |
 | 9 | Individual contribution | 5 | Each member | Record actual actions, dates and evidence; distinguish AI-generated work from personal review and implementation. |
 
 Team components total 85 points; individual components total 15. Shared
 components are not split into invented official per-person marks. Junyi prepares
-backup slide 15, Yifan backup slide 14, and both prepare slide 13. Actual
+backup slide 16, Yifan backup slide 15, and both prepare slide 14. Actual
 completion/sign-off remains pending until each person provides evidence.

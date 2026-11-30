@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MonTi — three animation sketches</title>
+<style>
+:root{color-scheme:light}
+body{margin:0;background:#F4F7FB;color:#111A2D;font-family:system-ui,-apple-system,'Segoe UI',Helvetica,sans-serif}
+header{padding:30px 34px 6px}
+h1{font-size:24px;margin:0 0 6px}
+.sub{color:#53667E;font-size:14px}
+.legend{display:flex;gap:20px;padding:12px 34px;font-size:13px;color:#53667E}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:6px 34px 34px}
+.card{background:#fff;border:1px solid #D8E2EE;border-radius:14px;padding:16px}
+.card svg{width:100%;height:auto;display:block}
+.cap{margin-top:12px;font-size:13px;line-height:1.45;color:#111A2D}
+.cap b{color:#1687FF}
+.cap .n{font-weight:700}
+/* nodes & edges */
+line{stroke-linecap:round}
+.bg{stroke:#A9B7C6;stroke-width:2;opacity:.5}
+.benign{fill:#3BA55D;stroke:#fff;stroke-width:2}
+.fraud{fill:#D8586B;stroke:#fff;stroke-width:2}
+.att{fill:#1687FF;stroke:#fff;stroke-width:2}
+.aedge{stroke:#1687FF;stroke-width:3;stroke-dasharray:100;stroke-dashoffset:100}
+.cand{stroke:#E0A800;stroke-width:2.5;stroke-dasharray:6 6}
+.chosen{stroke:#1687FF;stroke-width:3;stroke-dasharray:100;stroke-dashoffset:100}
+/* diagram 2 loop (4.5s) */
+.d2 .att{animation:d2att 4.5s infinite}
+@keyframes d2att{0%,26%{opacity:0}38%,100%{opacity:1}}
+.d2 .aedge{animation:d2edge 4.5s infinite}
+@keyframes d2edge{0%,40%{opacity:0;stroke-dashoffset:100}58%,100%{opacity:1;stroke-dashoffset:0}}
+.d2 .fraud{animation:d2rec 4.5s infinite}
+@keyframes d2rec{0%,60%{fill:#D8586B}76%,100%{fill:#3BA55D}}
+/* diagram 3 loop (6s) */
+.d3 .att{animation:d3att 6s infinite}
+@keyframes d3att{0%,20%{opacity:0}30%,100%{opacity:1}}
+.d3 .aedge{animation:d3edge 6s infinite}
+@keyframes d3edge{0%,36%{opacity:0;stroke-dashoffset:100}52%,100%{opacity:1;stroke-dashoffset:0}}
+.d3 .cand{animation:d3candOn 6s infinite}
+@keyframes d3candOn{0%,30%{opacity:0}40%,62%{opacity:1}70%,100%{opacity:0}}
+.d3 .cand.drop{animation:d3drop 6s infinite}
+@keyframes d3drop{0%,30%{opacity:0}40%,68%{opacity:1}80%,100%{opacity:0}}
+.d3 .chosen{animation:d3chosen 6s infinite}
+@keyframes d3chosen{0%,62%{opacity:0;stroke-dashoffset:100}74%,100%{opacity:1;stroke-dashoffset:0}}
+.d3 .fraud{animation:d3rec 6s infinite}
+@keyframes d3rec{0%,72%{fill:#D8586B}86%,100%{fill:#3BA55D}}
+</style></head>
+<body>
+<header>
+  <h1>MonTi — three animation sketches</h1>
+  <div class="sub">Looping storyboards for the talk. Each card plays automatically.</div>
+</header>
+<div class="legend">
+  <span><span class="dot" style="background:#3BA55D"></span> benign</span>
+  <span><span class="dot" style="background:#D8586B"></span> fraud</span>
+  <span><span class="dot" style="background:#1687FF"></span> attack</span>
+</div>
+<div class="grid">
+  <div class="card"><svg viewBox="0 0 320 240" class=""><line x1="44" y1="42" x2="112" y2="26" class="bg" pathLength="100"/><line x1="112" y1="26" x2="182" y2="40" class="bg" pathLength="100"/><line x1="182" y1="40" x2="276" y2="52" class="bg" pathLength="100"/><line x1="44" y1="42" x2="48" y2="188" class="bg" pathLength="100"/><line x1="276" y1="52" x2="272" y2="184" class="bg" pathLength="100"/><line x1="48" y1="188" x2="160" y2="222" class="bg" pathLength="100"/><line x1="272" y1="184" x2="160" y2="222" class="bg" pathLength="100"/><line x1="122" y1="88" x2="176" y2="112" class="bg" pathLength="100"/><line x1="176" y1="112" x2="146" y2="150" class="bg" pathLength="100"/><line x1="122" y1="88" x2="182" y2="40" class="bg" pathLength="100"/><line x1="176" y1="112" x2="272" y2="184" class="bg" pathLength="100"/><line x1="146" y1="150" x2="48" y2="188" class="bg" pathLength="100"/><circle cx="44" cy="42" r="13" class="benign"/><circle cx="112" cy="26" r="13" class="benign"/><circle cx="182" cy="40" r="13" class="benign"/><circle cx="276" cy="52" r="13" class="benign"/><circle cx="48" cy="188" r="13" class="benign"/><circle cx="272" cy="184" r="13" class="benign"/><circle cx="160" cy="222" r="13" class="benign"/><circle cx="122" cy="88" r="13" class="fraud"/><circle cx="176" cy="112" r="13" class="fraud"/><circle cx="146" cy="150" r="13" class="fraud"/></svg>
+    <div class="cap"><span class="n">1 · Baseline.</span> Three fraud nodes (red) hide among benign nodes (green).</div>
+  </div>
+  <div class="card"><svg viewBox="0 0 320 240" class="d2"><line x1="44" y1="42" x2="112" y2="26" class="bg" pathLength="100"/><line x1="112" y1="26" x2="182" y2="40" class="bg" pathLength="100"/><line x1="182" y1="40" x2="276" y2="52" class="bg" pathLength="100"/><line x1="44" y1="42" x2="48" y2="188" class="bg" pathLength="100"/><line x1="276" y1="52" x2="272" y2="184" class="bg" pathLength="100"/><line x1="48" y1="188" x2="160" y2="222" class="bg" pathLength="100"/><line x1="272" y1="184" x2="160" y2="222" class="bg" pathLength="100"/><line x1="122" y1="88" x2="176" y2="112" class="bg" pathLength="100"/><line x1="176" y1="112" x2="146" y2="150" class="bg" pathLength="100"/><line x1="122" y1="88" x2="182" y2="40" class="bg" pathLength="100"/><line x1="176" y1="112" x2="272" y2="184" class="bg" pathLength="100"/><line x1="146" y1="150" x2="48" y2="188" class="bg" pathLength="100"/><circle cx="44" cy="42" r="13" class="benign"/><circle cx="112" cy="26" r="13" class="benign"/><circle cx="182" cy="40" r="13" class="benign"/><circle cx="276" cy="52" r="13" class="benign"/><circle cx="48" cy="188" r="13" class="benign"/><circle cx="272" cy="184" r="13" class="benign"/><circle cx="160" cy="222" r="13" class="benign"/><circle cx="122" cy="88" r="13" class="fraud"/><circle cx="176" cy="112" r="13" class="fraud"/><circle cx="146" cy="150" r="13" class="fraud"/><line x1="158" y1="200" x2="122" y2="88" class="aedge" pathLength="100"/><line x1="158" y1="200" x2="176" y2="112" class="aedge" pathLength="100"/><line x1="158" y1="200" x2="146" y2="150" class="aedge" pathLength="100"/><line x1="96" y1="202" x2="122" y2="88" class="aedge" pathLength="100"/><line x1="96" y1="202" x2="146" y2="150" class="aedge" pathLength="100"/><line x1="158" y1="200" x2="96" y2="202" class="aedge" pathLength="100"/><line x1="158" y1="200" x2="160" y2="222" class="aedge" pathLength="100"/><line x1="96" y1="202" x2="48" y2="188" class="aedge" pathLength="100"/><circle cx="158" cy="200" r="13" class="att"/><circle cx="96" cy="202" r="13" class="att"/></svg>
+    <div class="cap"><span class="n">2 · MonTi.</span> Two <b>attack</b> nodes (blue) are injected and link to the red nodes — then the fraud nodes turn benign.</div>
+  </div>
+  <div class="card"><svg viewBox="0 0 320 240" class="d3"><line x1="44" y1="42" x2="112" y2="26" class="bg" pathLength="100"/><line x1="112" y1="26" x2="182" y2="40" class="bg" pathLength="100"/><line x1="182" y1="40" x2="276" y2="52" class="bg" pathLength="100"/><line x1="44" y1="42" x2="48" y2="188" class="bg" pathLength="100"/><line x1="276" y1="52" x2="272" y2="184" class="bg" pathLength="100"/><line x1="48" y1="188" x2="160" y2="222" class="bg" pathLength="100"/><line x1="272" y1="184" x2="160" y2="222" class="bg" pathLength="100"/><line x1="122" y1="88" x2="176" y2="112" class="bg" pathLength="100"/><line x1="176" y1="112" x2="146" y2="150" class="bg" pathLength="100"/><line x1="122" y1="88" x2="182" y2="40" class="bg" pathLength="100"/><line x1="176" y1="112" x2="272" y2="184" class="bg" pathLength="100"/><line x1="146" y1="150" x2="48" y2="188" class="bg" pathLength="100"/><circle cx="44" cy="42" r="13" class="benign"/><circle cx="112" cy="26" r="13" class="benign"/><circle cx="182" cy="40" r="13" class="benign"/><circle cx="276" cy="52" r="13" class="benign"/><circle cx="48" cy="188" r="13" class="benign"/><circle cx="272" cy="184" r="13" class="benign"/><circle cx="160" cy="222" r="13" class="benign"/><circle cx="122" cy="88" r="13" class="fraud"/><circle cx="176" cy="112" r="13" class="fraud"/><circle cx="146" cy="150" r="13" class="fraud"/><line x1="158" y1="200" x2="122" y2="88" class="aedge" pathLength="100"/><line x1="158" y1="200" x2="176" y2="112" class="aedge" pathLength="100"/><line x1="158" y1="200" x2="146" y2="150" class="aedge" pathLength="100"/><line x1="96" y1="202" x2="122" y2="88" class="aedge" pathLength="100"/><line x1="96" y1="202" x2="146" y2="150" class="aedge" pathLength="100"/><line x1="158" y1="200" x2="96" y2="202" class="aedge" pathLength="100"/><line x1="158" y1="200" x2="160" y2="222" class="cand drop" pathLength="100"/><line x1="96" y1="202" x2="48" y2="188" class="cand drop" pathLength="100"/><line x1="158" y1="200" x2="272" y2="184" class="cand" pathLength="100"/><line x1="96" y1="202" x2="112" y2="26" class="cand" pathLength="100"/><line x1="158" y1="200" x2="272" y2="184" class="chosen" pathLength="100"/><line x1="96" y1="202" x2="112" y2="26" class="chosen" pathLength="100"/><circle cx="158" cy="200" r="13" class="att"/><circle cx="96" cy="202" r="13" class="att"/></svg>
+    <div class="cap"><span class="n">3 · Two-channel retrieval.</span> Instead of the default links, we <b>compare candidate edges</b> (dashed) and pick <b>different</b> ones (solid blue) — fraud still turns benign.</div>
+  </div>
+</div>
+</body></html>

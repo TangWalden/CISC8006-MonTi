@@ -1,0 +1,8 @@
+Open MonTi_Introduction.bento.html in Chrome or Edge. No server or network is required.
+Click Slideshow to present. Text, tables and native diagrams are editable in Bento.
+Slides 3 and 6 contain embedded GIFs. Their SVG sources live in assets/.
+speaker_notes.txt contains Chinese notes, timings and sources. Target time: 7 min 10 sec.
+After saving browser edits, run python docs/slides/MonTi/build_deck.py to sync the JSON and notes.
+After editing the companion JSON instead, run the same command with --from-json.
+Packaging saves an independent local deck, so an old shared room cannot restore removed elements.
+The historical ML environment is described on slide 4. No neural experiments were rerun.

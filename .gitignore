@@ -28,5 +28,9 @@ evidence/**/raw/
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.venv/
+.python-version
 .env
 .env.*
+*.DS_Store
+.history/

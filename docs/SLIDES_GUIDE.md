@@ -1,6 +1,6 @@
 # Current presentation: complete two-dataset results
 
-Updated 17 November 2026. Fifteen slides: twelve main and three backup slides.
+Updated 22 November 2026. Sixteen slides: thirteen main and three backup slides.
 
 - [Download editable PowerPoint](slides/MonTi_Full_Results.pptx).
 - [Download standalone Bento HTML](slides/MonTi_Full_Results.bento.html)
@@ -18,9 +18,9 @@ remain disclosed. The original reproduction remains inconclusive.
 
 | Planned order | Speaker | Slides and purpose |
 |---|---|---|
-| 1 | Junyi Tang | 1-6: problem, motivation, method and fair controls. Prepare backup 15 on reproduction and execution. |
-| 2 | Yifan Fan | 7-12: results, case gains/losses, contribution, limitations and conclusion. Prepare backup 14 on development ablations. |
-| 3 | Both | Backup 13: grading evidence and missing requirements; individual technical questions. |
+| 1 | Junyi Tang | 1-7: problem, MonTi construction, motivation, method and fair controls. Prepare backup 16 on reproduction and execution. |
+| 2 | Yifan Fan | 8-13: results, case gains/losses, contribution, limitations and conclusion. Prepare backup 15 on development ablations. |
+| 3 | Both | Backup 14: grading evidence and missing requirements; individual technical questions. |
 
 This is a plan, not verified contribution, rehearsal or a course timing rule.
 The Bento file includes editable objects, English notes, sources and embedded

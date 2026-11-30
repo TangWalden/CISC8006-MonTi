@@ -1,0 +1,32 @@
+{
+  "title": "MonTi Two-channel Relation Retrieval — Introduction",
+  "slides": 7,
+  "duration_seconds": 430,
+  "content_source": "MonTi_Introduction.bento.html",
+  "companion_json": "MonTi_Introduction.bento.json",
+  "sha256": "5df9b7c50abafc2cae1c796b4ce0e9af68f7b21ba68ae27846dd6b52262deb18",
+  "sources": [
+    "https://arxiv.org/html/2412.18370v3",
+    "README.md",
+    "experiments/channel_retrieval/README.md",
+    "https://github.com/bdi-lab/MonTi",
+    "models/attack_model.py",
+    "assets/01_original_graph.svg",
+    "assets/02_monti_injection.svg",
+    "assets/03_two_channel_retrieval.svg",
+    "experiments/portal_decoder/geometry_hard.py",
+    "docs/REPRODUCING.md",
+    "environment/runtime.json",
+    "evidence/reproduction_summary.json",
+    "https://github.com/bdi-lab/MonTi#requirements",
+    "https://github.com/bdi-lab/MonTi#usage",
+    "assets/02_monti_injection.gif",
+    "assets/03_two_channel_retrieval.gif",
+    "assets/06_author_initial_attack.svg",
+    "assets/06_author_corrected_attack.svg",
+    "experiments/gradient_retrieval/gr_core.py",
+    "experiments/channel_retrieval/cr_core.py",
+    "results/gradient_retrieval/README.md",
+    "results/channel_full/README.md"
+  ]
+}
