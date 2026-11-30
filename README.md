@@ -1,68 +1,33 @@
-# MonTi: Frozen Upstream, Relation-Aware Retrieval
+# Model-Guided Edge Rewiring in MonTi and Its Effect on Fraud Detection
 
-CISC8006 reproduction and extension of [MonTi](https://github.com/bdi-lab/MonTi).
-We keep the author's attack checkpoint fixed and optimize at most two downstream
-candidate endpoints under the same physical node/edge budgets.
+CISC8006 course project by Junyi Tang and Yifan Fan, based on [MonTi](https://github.com/bdi-lab/MonTi).
 
-## Complete TEST results
+[English report (PDF)](docs/CISC8006_MonTi_Project_Report.pdf) · [Team slides (download and open in a browser)](docs/slides/MonTi_Team_ML.bento.html) · [Grading criteria and evidence](docs/ASSESSMENT.md)
 
-The frozen two-dataset mean criterion **passed**. Higher GAGA miss rate (MR)
-means a stronger attack; the original checkpoint below already generates attacks.
+We tested whether the choice of an individual endpoint affects a graph fraud detector. Starting from the same graph produced by the released MonTi checkpoint, we compared teacher-selected changes with random changes at the same positions. The same-class random control also matches the endpoint classes and number of edits. A separate GAGA detector evaluates the same fraud targets in every condition.
 
-| Method | GossipCop MR | YelpChi MR |
+### Full test results
+
+Miss rate is the percentage of fraud-target appearances that GAGA labels benign. A higher value means the detector missed more fraud targets. Values are means over three repeats with fixed model weights.
+
+| Method | GossipCop-S | YelpChi |
 |---|---:|---:|
-| Original author checkpoint | 44.2638% | 30.9098% |
-| Frozen two-channel retrieval | 49.1932% | 37.6957% |
-| Same-class equal-dose random | 44.1591% | 32.9605% |
-| Joint-pool equal-dose random | 44.2194% | 31.1708% |
+| Released MonTi checkpoint | 44.26% | 30.91% |
+| Random endpoints, pooled classes | 44.22% | 31.17% |
+| Random endpoints, matched classes | 44.16% | 32.96% |
+| Teacher-selected endpoints | **49.19%** | **37.70%** |
+| **Paired gain over matched-class random** | **+5.03 percentage points** | **+4.74 percentage points** |
 
-Current-method gains over the author checkpoint are **+4.9295 / +6.7860 pp**;
-over same-class random, **+5.0341 / +4.7353 pp**.
-[All repeats, contrasts, negative cases and audit](results/channel_full/).
+The evaluation covers all 909 GossipCop-S and 548 YelpChi test groups. Targets can appear in multiple groups. The comparison matches physical edits. Teacher selection requires additional search computation. [Full results and evaluation order](results/channel_full/) · [Development ablations](results/channel_retrieval/)
 
-- Complete original cohorts: GossipCop 909 groups / 10,515 target occurrences;
-  YelpChi 548 groups / 2,682 occurrences per repeat. Repetitions 0/1/2 share
-  fixed author and teacher checkpoints; repeated target identities are correlated.
-- Parameters and cohorts were fixed before this test. Both datasets' actions
-  were sealed before either official evaluation. No test-driven retuning occurred.
-- GossipCop TEST has historical exposure; it is not an untouched holdout.
-  [Development scores](results/channel_retrieval/) use different groups and
-  must not be subtracted from these full-test rates.
+### Reproduction and earlier experiments
 
-## Method and contribution
+We separately retrained MonTi's learned and random candidate selectors on GossipCop-S with three paired seeds (six runs). Their mean miss rates were 43.73% and 40.19%, compared with 43.70% and 39.13% in the paper. The paired 95% interval for our difference spans zero. This experiment varies the upstream selector during training. The table above holds the upstream checkpoint fixed and varies the downstream endpoint choice. [Reproduction results](evidence/reproduction_summary.json)
 
-A fixed independent TRAIN-fitted teacher evaluates label-grouped relation
-evidence. Its input gradient ranks real endpoints from both known TRAIN classes;
-the search then checks shortlisted substitutions. Target memberships/order,
-direct target attachments, injected features/degrees and node/edge totals stay
-fixed. Same-class random matches chosen classes, slots and exact edge dose;
-joint-pool random matches slots/dose without fixing class frequency.
+The report appendix includes the two negative pilots and the earlier full test on our reproduced checkpoints, which missed its selection criterion. [Pilot results](evidence/improvement_pilot_summary.json) · [Earlier full test](results/final_staged/)
 
-GAGA's existing label grouping, HotFlip-style discrete gradient search and the
-typed-message idea behind HGT inform the design. This is a downstream optimizer,
-not a new HGT architecture or a first-novelty claim. Expanded endpoint/context
-and GAGA-surrogate access exceed original GCN-only MonTi; additional search
-compute is disclosed. Equal physical budgets do not mean equal computation.
+### Project materials
 
-The separate six-run reproduction remains **inconclusive**: learned candidates
-43.7280%, random candidates 40.1902%, paired interval [-1.5415, 8.6171] pp.
-That random-candidate baseline differs from these downstream controls. Earlier
-null/negative attempts are retained in the supplementary index.
-
-## Project entries
-
-| Purpose | Entry |
-|---|---|
-| Course scoring points and genuine remaining requirements | [Assessment mapping](docs/ASSESSMENT.md) |
-| Fixed method and full runner | [Method](experiments/channel_retrieval/), [full evaluation](experiments/channel_full/) |
-| Results, controls and provenance | [Full TEST](results/channel_full/), [development](results/channel_retrieval/) |
-| Setup and historical reproduction | [Reproducing](docs/REPRODUCING.md) |
-| Other studies and operational checks | [Supplementary index](docs/SUPPLEMENTARY_STUDIES.md), [GPU timing check](results/channel_gpu/) |
-| Current slides and planned presentation | [PowerPoint](docs/slides/MonTi_Full_Results.pptx), [editable Bento HTML](docs/slides/MonTi_Full_Results.bento.html), [guide](docs/SLIDES_GUIDE.md) |
-| Report draft | [Dated report](docs/STAGED_REPORT.md) - still needs the latest result addendum |
-| AI assistance and actual human contributions | [AI use](AI_USAGE.md), [contributions](CONTRIBUTIONS.md) |
-
-Compact source/results are public; large models, graph cards and raw logs stay
-in the recorded archive. Instructor approval, human technical review, verified
-contributions, rehearsal/defense and final submission remain separate.
-[License](LICENSE.txt).
+- [Environment, data access and reproduction instructions](docs/REPRODUCING.md)
+- [LaTeX source](docs/CISC8006_MonTi_Project_Report.tex) and its [framework figure](docs/MonTi_Evaluation_Framework.pdf). Compile the source twice with XeLaTeX from the `docs` directory using `elsarticle` and Latin Modern fonts.
+- [AI use](AI_USAGE.md) · [Contributions](CONTRIBUTIONS.md) · [License](LICENSE.txt)
