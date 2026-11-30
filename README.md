@@ -18,7 +18,7 @@ Miss rate is the percentage of fraud-target appearances that GAGA labels benign.
 | Teacher-selected endpoints | **49.19%** | **37.70%** |
 | **Paired gain over matched-class random** | **+5.03 percentage points** | **+4.74 percentage points** |
 
-The evaluation covers all 909 GossipCop-S and 548 YelpChi test groups. Targets can appear in multiple groups. The comparison matches physical edits. Teacher selection requires additional search computation. [Full results and evaluation order](results/channel_full/) · [Development ablations](results/channel_retrieval/)
+The evaluation covers all 909 GossipCop-S and 548 YelpChi test groups. Targets can appear in multiple groups. The comparison matches physical edits, while teacher selection adds search computation. Earlier studies used the same GossipCop test benchmark; this is not a newly unseen cohort. [Full results and evaluation order](results/channel_full/) · [Development ablations](results/channel_retrieval/)
 
 ### Reproduction and earlier experiments
 
@@ -28,6 +28,9 @@ The report appendix includes the two negative pilots and the earlier full test o
 
 ### Project materials
 
+- Inspect the current result tables without models, downloads or API keys: `python -m tools.current_results_check`.
 - [Environment, data access and reproduction instructions](docs/REPRODUCING.md)
 - [LaTeX source](docs/CISC8006_MonTi_Project_Report.tex) and its [framework figure](docs/MonTi_Evaluation_Framework.pdf). Compile the source twice with XeLaTeX from the `docs` directory using `elsarticle` and Latin Modern fonts.
 - [AI use](AI_USAGE.md) · [Contributions](CONTRIBUTIONS.md) · [License](LICENSE.txt)
+
+Junyi Tang owns reproduction, evaluation/statistics and the corresponding report sections. Yifan Fan owns the improvement method, controls/ablations and corresponding report sections. Final slides assign pages 1–7 to Yifan and 8–15 to Junyi, with joint Q&A. Both own the submitted conclusions; AI implementation and execution are disclosed separately.

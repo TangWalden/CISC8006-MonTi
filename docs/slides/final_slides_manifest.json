@@ -1,0 +1,15 @@
+{
+  "confirmed_date": "2026-11-30",
+  "source_sha256": "8147145573e228c0aa4fef95681808bd95fd8958927c513726312736cd6a7577",
+  "file": "MonTi_Team_ML.bento.html",
+  "sha256": "6b8d7d4d665477ce798799613faf4177a13d1a0ef6f29fd6309bc384b278c057",
+  "bytes": 5362307,
+  "slides": 16,
+  "content_and_notes_unchanged": true,
+  "change": "Removed embedded online collaboration credentials and disabled synchronization; slide content, notes, fonts and assets preserved.",
+  "presentation_roles": {
+    "Yifan Fan": "1-7",
+    "Junyi Tang": "8-15; Q&A 16",
+    "Both": "Q&A"
+  }
+}

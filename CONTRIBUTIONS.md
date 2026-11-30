@@ -1,36 +1,17 @@
 # Contributions
 
-On 2026-10-29, the user named Junyi Tang and Yifan Fan as team members and requested a balanced division of work. The table below is a plan. Each member must confirm actual work and supporting evidence. Automated work must not be recorded as personal work that has not occurred.
+## Final division of responsibility — 30 November 2026
 
-| Member | Planned primary responsibilities, approximately 50% | Actual completion and human verification |
+The project owner confirmed the following final division in the current instruction. It records responsibility for the submitted work and its explanation, rather than a claim that each member personally wrote or executed every associated program.
+
+| Member | Final responsibility | Deliverable evidence |
 |---|---|---|
-| Junyi Tang | Paper claim and implementation differences; baseline evaluation and statistics; data/environment audit; reproduction section of the report; baseline demonstration | To be completed by the member, with links to commits or review evidence |
-| Yifan Fan | Improvement motivation; review of pilots, full improvement evaluation, and ablations; critical assessment of AI suggestions; improvement section of the report; improvement demonstration | To be completed by the member, with links to commits or review evidence |
+| Junyi Tang | Original paper and reproduction scope; protocol, evaluation and statistics; paper/setup differences; reproduction sections of the report. Final presentation assignment: slides 8–15 and lead for Q&A slide 16. | [Claim and paper comparison](docs/REPRODUCING.md#original-component-reproduction), [six-run reproduction](evidence/reproduction_summary.json), [report](docs/CISC8006_MonTi_Project_Report.pdf), [team slides](docs/slides/MonTi_Team_ML.bento.html) |
+| Yifan Fan | Improvement motivation and two-channel method; matched controls and ablations; interpretation of positive, negative and uncertain outcomes; method/results sections of the report. Final presentation assignment: slides 1–7. | [Method](docs/METHOD.md), [development controls and ablations](results/channel_retrieval/), [complete two-dataset results](results/channel_full/), [report](docs/CISC8006_MonTi_Project_Report.pdf), [team slides](docs/slides/MonTi_Team_ML.bento.html) |
+| Both members | Joint ownership of the final report, slides, submission package and reported conclusions; explain the complete method, evidence and limitations, and both answer Q&A. | [Report and editable source](README.md#project-materials), [team slides](docs/slides/MonTi_Team_ML.bento.html), [assessment evidence](docs/ASSESSMENT.md) |
 
-Cross-checks: Junyi reviews the improvement mechanism and ablations. Yifan reviews the candidate flag, MR denominator, and paired interval. Both members must explain the main method and their own work and speak during the presentation. A balanced assignment does not establish an actual 50% contribution by each member.
+## AI assistance and confirmation scope
 
-Codex assistance includes paper/code review, remote-environment inspection, protocol drafting, the candidate-flag correction, synthetic tests, the runner, and evidence registration. Team members remain responsible for reviewing and explaining all submitted code and conclusions.
+Codex and the recorded external-model experiments supported design, implementation, execution, analysis, audits and document preparation. Their actual use and decisions are disclosed in [AI_USAGE.md](AI_USAGE.md). AI-generated code, automated runs and agent audits are not attributed to either member as personal coding, training or manual verification.
 
-Human verification and peer evidence review are incomplete. Instructor approval of the reproduction level and resources has not been recorded. Current results are summarized in [results/](results/); historical execution records are indexed in the [archive](docs/ARCHIVE.md).
-
-## Responsibilities in grading order
-
-Updated 17 November 2026, following the [assessment mapping](docs/ASSESSMENT.md).
-These are planned responsibilities, not awarded marks or verified actual work.
-
-| Order | Assessment component | Points | Lead | Concrete responsibility |
-|---|---|---:|---|---|
-| 1 | Scope and understanding | 5 | Junyi Tang | Explain original claim, graph/target groups and reproduction scope; verify course approval. Yifan cross-checks. |
-| 2 | Reproduction protocol and evaluation | 10 | Junyi Tang | Explain splits, checkpoint/seed settings, MR denominator and protocol. Yifan checks fairness. |
-| 3 | Pilot implementation and audit readiness | 10 | Yifan Fan | Walk through downstream code, tests, configurations and retained failures. Junyi performs a peer walkthrough. |
-| 4 | Final reproduction and differences | 20 | Junyi Tang | Explain six-run results, uncertainty, paper/setup differences and retained inconclusive conclusion. Yifan reviews interpretation. |
-| 5 | Improvement experiments and ablations | 20 | Yifan Fan | Explain two-channel retrieval, both matched random controls, two-dataset results, ablations and negative cases. Junyi checks sources and counts. |
-| 6 | Repository, report and agent record | 15 | Both | Junyi leads reproduction/setup sections and source traceability; Yifan leads method/results sections and AI-use review. Both verify the final report and package. |
-| 7 | Presentation and demonstration | 5 | Both | Junyi presents slides 1-7; Yifan presents 8-13. Rehearse and demonstrate the recorded workflow. |
-| 8 | Individual technical defense | 10 | Each member | Personally explain the full pipeline, own reviewed code and limitations; prepare questions for the other member. |
-| 9 | Individual contribution | 5 | Each member | Record actual actions, dates and evidence; distinguish AI-generated work from personal review and implementation. |
-
-Team components total 85 points; individual components total 15. Shared
-components are not split into invented official per-person marks. Junyi prepares
-backup slide 16, Yifan backup slide 15, and both prepare slide 14. Actual
-completion/sign-off remains pending until each person provides evidence.
+This owner-confirmed allocation does not certify equal working hours, individual signatures, human review, course approval, or a completed presentation or defense.
