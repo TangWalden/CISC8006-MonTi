@@ -1,8 +1,18 @@
-# Compact result exports
+# Current results and historical compact exports
+
+Start with the [complete two-dataset endpoint comparison](channel_full/) and
+[development controls/ablations](channel_retrieval/). These support the final
+report and slides. Inspect the current saved tables from the repository root
+with `python -m tools.current_results_check` (standard library only).
+
+The [six-run reproduction](../evidence/reproduction_summary.json),
+[two negative pilots](../evidence/improvement_pilot_summary.json) and
+[earlier unsuccessful full test](final_staged/) remain separate evidence.
+The following sections describe earlier studies rather than the final method.
 
 ## 11 November: feature assignment
 
-[Latest study](feature_assignment/): all four conditions have identical
+[Historical feature-assignment study](feature_assignment/): all four conditions have identical
 official-GAGA classifications, mean MR **55.05757859%**; primary gain **0 pp**.
 The own-model filter accepts 276/384 primary proposals without changing even
 the own-GAGA classes. No qualified candidate or final TEST result.
